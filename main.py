@@ -14,6 +14,7 @@ def main():
     
     parser = argparse.ArgumentParser(description="Chatbot")
     parser.add_argument("user_prompt", type=str, help="User prompt")
+    parser.add_argument("--verbose", action="store_true", help="Enable verbose output")
     args = parser.parse_args()
     # Now we can access `args.user_prompt`
 
@@ -28,8 +29,9 @@ def main():
     else:
         raise RuntimeError("Metadata is none")
 
-    usage_message = f"Prompt tokens: {tokens_in}\nResponse tokens: {tokens_out}"
-    print(usage_message)
+    if args.verbose:
+        usage_message = f"User prompt: {args.user_prompt}\nPrompt tokens: {tokens_in}\nResponse tokens: {tokens_out}"
+        print(usage_message)
     print(response.text)
 
 if __name__ == "__main__":
