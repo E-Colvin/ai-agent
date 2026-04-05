@@ -8,7 +8,7 @@ def main():
     load_dotenv()
     api_key = os.environ.get("GEMINI_API_KEY")
     if not api_key:
-        raise RuntimeError("API key not found")
+        raise RuntimeError("Error: API key not found")
 
     client = genai.Client(api_key=api_key)
     
@@ -27,7 +27,7 @@ def main():
         tokens_in = response.usage_metadata.prompt_token_count
         tokens_out = response.usage_metadata.candidates_token_count
     else:
-        raise RuntimeError("Metadata is none")
+        raise RuntimeError("Error: Metadata is none")
 
     if args.verbose:
         usage_message = f"User prompt: {args.user_prompt}\nPrompt tokens: {tokens_in}\nResponse tokens: {tokens_out}"
